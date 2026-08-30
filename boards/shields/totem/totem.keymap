@@ -1,9 +1,11 @@
 #include <behaviors.dtsi>
+#include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/keys.h>
+#include <dt-bindings/zmk/outputs.h>
 
-#define NAV  1
-#define SYM  2
-#define FN   3
+#define NAV 1
+#define SYM 2
+#define FN  3
 
 &mt {
     tapping-term-ms = <175>;
@@ -14,6 +16,67 @@
 };
 
 / {
+    behaviors {
+        alt_bspc: alt_backspace {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "hold-preferred";
+            tapping-term-ms = <175>;
+            quick-tap-ms = <175>;
+            bindings = <&kp>, <&kp>;
+            display-name = "Alt / Backspace";
+        };
+
+        ctrl_esc: control_escape {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <175>;
+            quick-tap-ms = <175>;
+            bindings = <&kp>, <&kp>;
+            display-name = "Control / Escape";
+        };
+
+        nav_tab: navigation_tab {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <175>;
+            quick-tap-ms = <175>;
+            bindings = <&mo>, <&kp>;
+            display-name = "Navigation / Tab";
+        };
+    };
+
+    macros {
+        bt_0: bluetooth_profile_0 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&out OUT_BLE>, <&bt BT_SEL 0>;
+        };
+
+        bt_1: bluetooth_profile_1 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&out OUT_BLE>, <&bt BT_SEL 1>;
+        };
+
+        bt_2: bluetooth_profile_2 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&out OUT_BLE>, <&bt BT_SEL 2>;
+        };
+    };
+
+    conditional_layers {
+        compatible = "zmk,conditional-layers";
+
+        function_layer {
+            if-layers = <NAV SYM>;
+            then-layer = <FN>;
+        };
+    };
+
     keymap {
         compatible = "zmk,keymap";
 
@@ -22,8 +85,8 @@
             bindings = <
                 &kp Q       &kp W       &kp E       &kp R       &kp T           &kp Y       &kp U       &kp I       &kp O       &kp P
                 &kp A       &kp S       &kp D       &kp F       &kp G           &kp H       &kp J       &kp K       &kp L       &kp SEMI
-                &sk LSHFT   &kp Z       &kp X       &kp C       &kp V       &kp B           &kp N       &kp M       &kp COMMA   &kp DOT     &kp FSLH    &kp ESC
-                                        &sk LGUI    &mo NAV     &kp SPACE       &kp RET     &mo SYM     &kp BSPC
+                &sk LSHFT   &kp Z       &kp X       &kp C       &kp V       &kp B           &kp N       &kp M       &kp COMMA   &kp DOT     &kp FSLH    &ctrl_esc LCTRL ESC
+                                        &sk LGUI    &nav_tab NAV TAB &kp SPACE   &kp RET     &mo SYM     &alt_bspc LALT BSPC
             >;
         };
 
@@ -31,9 +94,9 @@
             display-name = "NAV";
             bindings = <
                 &kp N1      &kp N2      &kp N3      &kp N4      &kp N5          &kp N6      &kp N7      &kp N8      &kp N9      &kp N0
-                &none       &sk LALT    &sk LGUI    &sk LSHFT   &caps_word      &kp LEFT    &kp DOWN    &kp UP      &kp RIGHT   &none
+                &sk LCTRL   &sk LALT    &sk LGUI    &sk LSHFT   &caps_word      &kp LEFT    &kp DOWN    &kp UP      &kp RIGHT   &none
                 &trans      &none       &kp LA(F)   &kp LA(V)   &kp LA(N)   &kp LS(LA(V))  &kp HOME    &kp PG_DN   &kp PG_UP   &kp END     &none       &kp DEL
-                                        &trans      &none       &trans          &trans      &mo FN      &sk LALT
+                                        &trans      &none       &trans          &trans      &trans      &trans
             >;
         };
 
@@ -41,19 +104,19 @@
             display-name = "SYM";
             bindings = <
                 &kp N1        &kp N2        &kp N3       &kp N4          &kp N5          &kp N6          &kp N7        &kp N8      &kp N9      &kp N0
-                &kp LS(COMMA) &kp LS(DOT)   &kp LS(SEMI) &mt LSHFT EQUAL &kp DOT         &kp MINUS       &kp LS(N9)    &kp LBKT    &kp BSLH    &kp SEMI
+                &kp LS(COMMA) &kp LS(DOT)   &kp LS(SEMI) &mt LSHFT EQUAL &kp GRAVE       &kp MINUS       &kp LS(N9)    &kp LBKT    &kp BSLH    &kp SQT
                 &trans        &kp LS(N7)    &kp LS(N4)   &kp LS(N1)     &kp LS(N8) &kp LS(N2)          &kp LS(MINUS) &kp LS(N0)   &kp RBKT    &kp DOT     &kp FSLH    &kp LS(GRAVE)
-                                                &kp BSPC     &mo FN         &trans           &trans          &none         &trans
+                                                &trans      &trans         &trans           &trans          &none         &trans
             >;
         };
 
         function_layer {
             display-name = "FN";
             bindings = <
-                &kp F2      &kp F3      &kp F4      &kp F5      &kp F6          &kp F7      &kp F8      &kp F9      &kp F10     &kp F11
-                &none       &none       &none       &none       &none           &kp PSCRN   &sk LG(LS(LCTRL)) &none   &none       &none
-                &none       &none       &none       &none       &none       &none           &none       &none       &none       &none       &none       &none
-                                        &kp LGUI    &trans      &kp SPACE       &kp RET     &trans      &kp RALT
+                &kp F1      &kp F2      &kp F3      &kp F4      &kp F5          &kp F6      &kp F7       &kp F8       &kp F9      &kp F10
+                &kp F11     &kp F12     &bt_0       &bt_1       &bt_2           &kp C_PREV  &kp C_VOL_DN &kp C_PP     &kp C_VOL_UP &kp C_NEXT
+                &bootloader &bt BT_CLR  &none       &out OUT_BLE &out OUT_USB &none         &kp C_MUTE  &kp C_BRI_DN &kp C_BRI_UP &kp PSCRN  &kp LG(LS(N4)) &sys_reset
+                                        &sk LGUI    &trans      &kp SPACE       &kp RET     &trans       &alt_bspc LALT BSPC
             >;
         };
     };
