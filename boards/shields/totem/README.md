@@ -12,23 +12,25 @@ Key diagrams are written from the left edge of the keyboard to the right edge. `
           Q       W       E       R       T               Y       U       I       O       P
           A       S       D       F       G               H       J       K       L       ;
 Shift     Z       X       C       V       B               N       M       ,       .       /     Ctrl/Esc
-                          GUI   NAV/Tab   Space           Enter    SYM   Alt/Bspc
+                          GUI   NAV/Tab   Space           Enter    SYM   Backspace
 ```
 
 - `GUI` is a sticky modifier: Command on macOS and Super on Linux.
 - `Shift` is sticky and can be chained with the other sticky modifiers.
 - Tap `NAV/Tab` for Tab; hold it for NAV.
-- Tap `Ctrl/Esc` for Escape; hold it for Control.
-- Tap `Alt/Bspc` for Backspace; hold it for Alt on Linux or Option on macOS.
+- Tap `Ctrl/Esc` for Escape; hold it for Control. Pressing another key while it is held resolves Control immediately, keeping Linux shortcuts such as Control+C and Control+V easy.
+- `Backspace` is dedicated and can be held to repeat.
 - `Space` remains a dedicated inner-thumb key for Helix's Space leader.
 
 The dual-role keys use independent 175 ms decisions:
 
-- `Alt/Bspc` is hold-preferred so pressing another key resolves tmux and Helix Alt chords immediately.
-- `Ctrl/Esc` and `NAV/Tab` are tap-preferred to protect frequent Escape and Tab taps. Hold them past the tapping term before pressing a Control chord or NAV binding.
-- Repeating a tap within 175 ms remains a tap, allowing repeated Backspace or Tab input.
+- `Ctrl/Esc` is hold-preferred so pressing another key resolves a Control chord immediately.
+- `NAV/Tab` is tap-preferred to protect frequent Tab taps. Hold it past the tapping term before pressing a NAV binding.
+- Repeating Tab within 175 ms remains a tap.
 
 Sticky modifiers wait up to five seconds for the next key. This supports Command shortcuts on macOS and Super-led Niri bindings without an OS-specific layer.
+
+Copy and paste stay directly accessible on both operating systems: tap sticky GUI before C or V on macOS, or hold `Ctrl/Esc` while pressing C or V on Linux. For terminals which use Control+Shift+C and Control+Shift+V, tap sticky Shift before the Linux chord.
 
 ## NAV
 
@@ -41,7 +43,7 @@ Hold `NAV/Tab` to activate NAV.
                            ▽       —       ▽               ▽       ▽       ▽
 ```
 
-The home-row modifier group provides sticky Control, Alt, GUI, and Shift. The right home row follows Helix/Vim `H J K L` direction ordering. The right outer thumb falls through to `Alt/Bspc`, so Backspace remains available while NAV is held.
+The home-row modifier group provides sticky Control, Alt, GUI, and Shift. Its order puts the most-used Shift and GUI modifiers on the index and middle fingers. Alt remains available here for occasional Option/Alt chords, while the dedicated tmux bindings keep frequent tmux operations on the same layer. The right home row follows Helix/Vim `H J K L` direction ordering. The right outer thumb falls through to dedicated Backspace.
 
 Digits intentionally exist on both NAV and SYM. This lets either layer hand expose workspace, terminal, or application numbers while the other hand operates Command, Super, or Alt.
 
@@ -76,7 +78,7 @@ FN is a conditional system layer. Hold NAV and SYM together to activate it; ther
           F1      F2      F3      F4      F5              F6      F7      F8      F9     F10
          F11     F12    BT 0    BT 1    BT 2            Prev    Vol-    Play    Vol+    Next
  Boot  BT Clear    —      BLE     USB       —            Mute Bright- Bright+   Print Mac Shot     Reset
-                          GUI       ▽   Space           Enter      ▽   Alt/Bspc
+                          GUI       ▽   Space           Enter      ▽   Backspace
 ```
 
 - `BT 0`, `BT 1`, and `BT 2` select that profile and explicitly switch output to Bluetooth. The intended pairing is profile 0 for macOS, profile 1 for Linux, and profile 2 as a spare, but the profile identity is determined by pairing order.
